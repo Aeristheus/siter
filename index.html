@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Siter Pro</title>
+    <style>
+        @font-face {
+            font-family: 'Kepatihan';
+            src: url('./siter.ttf') format('truetype');
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            background-color: #1a1a1a; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .siter-board {
+            display: flex;
+            background: #000;
+            height: 220px;
+        }
+
+        .noda-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-left: 2px solid #000;
+            background: #ffff00;
+            cursor: pointer;
+        }
+        
+        .noda-col:last-child { border-right: 2px solid #000; }
+        .noda-col:active { background: #e6e600; }
+
+        .label-angka {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Kepatihan', sans-serif;
+            font-size: 2.5rem;
+            color: #000;
+            border-bottom: 2px solid #000;
+        }
+
+        .touch-area { flex: 1; }
+
+        .dot-wrapper {
+            background: #222;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .dot-btn {
+            width: 55px;
+            height: 55px;
+            background: #000;
+            border: 3px solid #ffff00;
+            border-radius: 50%;
+        }
+
+        #monitor {
+            flex: 1;
+            padding: 20px;
+            color: #ffff00;
+            font-family: 'Kepatihan', sans-serif;
+            font-size: 3.5rem;
+            word-wrap: break-word;
+            overflow-y: auto;
+            background: #000;
+            line-height: 1;
+        }
+
+        .controls { display: flex; background: #111; padding: 10px; gap: 10px; }
+        .btn { flex: 1; padding: 15px; border: none; font-weight: bold; color: white; border-radius: 5px; }
+        .del { background: #555; }
+        .reset { background: #b33939; }
+    </style>
+</head>
+<body>
+
+    <div class="siter-board" id="board"></div>
+    <div class="dot-wrapper"><div class="dot-btn" onclick="tulis('.')"></div></div>
+    <div id="monitor"></div>
+    <div class="controls">
+        <button class="btn del" onclick="hapusSatu()">Hapus</button>
+        <button class="btn reset" onclick="resetSemua()">Reset</button>
+    </div>
+
+    <script>
+        // Mapping: q-u (bawah), 1-7 (tengah), !-& (atas)
+        const dataSiter = [
+            {k: "w"}, {k: "e"}, {k: "t"}, {k: "y"}, // 2. 3. 5. 6.
+            {k: "1"}, {k: "2"}, {k: "3"}, {k: "5"}, {k: "6"}, // tengah
+            {k: "!"}, {k: "@"}, {k: "#"} // 1' 2' 3'
+        ];
+
+        const board = document.getElementById('board');
+        const monitor = document.getElementById('monitor');
+
+        dataSiter.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'noda-col';
+            div.onclick = () => tulis(item.k);
+            div.innerHTML = `<div class="label-angka">${item.k}</div><div class="touch-area"></div>`;
+            board.appendChild(div);
+        });
+
+        function tulis(char) {
+            monitor.innerText += char;
+            monitor.scrollTop = monitor.scrollHeight;
+        }
+
+        function hapusSatu() {
+            const arr = Array.from(monitor.innerText);
+            arr.pop();
+            monitor.innerText = arr.join("");
+        }
+
+        function resetSemua() { monitor.innerText = ""; }
+    </script>
+</body>
+</html>
